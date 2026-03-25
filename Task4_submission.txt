@@ -1,0 +1,61 @@
+Create Database & Students Table
+
+
+CREATE DATABASE constraints_db;
+
+USE constraints_db;
+
+CREATE TABLE students (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT CHECK (age >= 18),
+    city VARCHAR(50) DEFAULT 'Chennai');
+
+Foreign Key Implementation
+
+-- Create courses table
+CREATE TABLE courses (
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(50) NOT NULL
+);
+
+-- Create enrollments table
+CREATE TABLE enrollments (
+    enroll_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    FOREIGN KEY (student_id) REFERENCES students(id),
+    FOREIGN KEY (course_id) REFERENCES courses(course_id));
+
+Data Insertion & Constraint Validation
+
+INSERT INTO students (name, email, age)
+VALUES ('Arun', 'arun@gmail.com', 22);
+
+INSERT INTO students (name, email, age, city)
+VALUES ('Meena', 'meena@gmail.com', 25, 'Salem');
+
+INSERT INTO courses VALUES (101, 'Python');
+INSERT INTO courses VALUES (102, 'SQL');
+
+INSERT INTO enrollments VALUES (1, 1, 101);
+INSERT INTO enrollments VALUES (2, 2, 102);
+
+INSERT INTO students (name, email, age)
+VALUES ('Ravi', 'arun@gmail.com', 23);
+
+INSERT INTO students (name, email, age)
+VALUES (NULL, 'test@gmail.com', 20);
+
+INSERT INTO students (name, email, age)
+VALUES ('Kumar', 'kumar@gmail.com', 16);
+
+INSERT INTO students (name, email, age)
+VALUES ('Divya', 'divya@gmail.com', 21);
+
+-- Invalid student_id
+INSERT INTO enrollments VALUES (3, 10, 101);
+
+
+
